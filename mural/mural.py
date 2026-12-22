@@ -230,12 +230,11 @@ def hero():
     say = box(238, 40, 166, 42, "#fff", shadow=False) + rect(408, 58, 8, 8, INK) + text("meow = retry", 321, 70, 28, anchor="middle")
     body = plate + f'<g class="sy">{say}</g>' + at(px + 6, py - 55, miau)
 
-    note = box(0, 0, 214, 132, "#ffe48a") + tape(107, -3) + text("within arm's reach:", 14, 36, 23, RED, "hand")
+    note = box(0, 0, 214, 132, "#ffe48a") + tape(62, -3) + text("within arm's reach:", 14, 36, 23, RED, "hand")
     note += lines(["TypeScript, Python, Go", "Postgres, Redis", "RabbitMQ, Docker"], 14, 64, 23, 27, font="hand")
-    body += at(566, 58, note, rot=2.5)
-
-    body += box(560, 254, 214, 44, PAPER) + pin(574, 254) + text("do not wake up", 680, 285, 29, anchor="middle")
-    body += at(640, 199, cat([SLEEP], PIXEL)) + zzz(704, 222)
+    # Pixel sleeps on the note, tilted along with it
+    note += at(140, -55, cat([SLEEP], PIXEL)) + zzz(202, -32)
+    body += at(566, 142, note, rot=2)
     save("hero", 840, 330, "Eduardo Marques, backend engineer in Sao Paulo", body, "tlr", css)
 
 
